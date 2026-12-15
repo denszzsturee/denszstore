@@ -7,7 +7,7 @@
   <meta name="description" content="Denszsz Store - katalog top up game. Pesan melalui WhatsApp.">
   <title>Denszsz Store | Top Up Game</title>
   <style>
-:root{--bg:#f4f7f8;--ink:#172b32;--muted:#718187;--nav:#102d35;--accent:#ff8b38;--accent2:#f36c25;--mint:#dff5ef;--line:#e2e9e9;--panel:#fff;--shadow:0 12px 30px rgba(17,48,55,.08)}
+:root{--bg:#071426;--ink:#f2eaf5;--muted:#b7aabd;--nav:#050d1c;--accent:#ec4f9b;--accent2:#a92d78;--mint:#25152e;--line:#33243e;--panel:#101b30;--shadow:0 12px 30px rgba(0,0,0,.28)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.5}a{color:inherit;text-decoration:none}
 .wrap{width:min(1120px,calc(100% - 32px));margin:auto}
 header{background:var(--nav);color:white;position:sticky;top:0;z-index:10;box-shadow:0 5px 20px #0b273322}
@@ -46,6 +46,37 @@ input:focus,select:focus{border-color:#35a88f;box-shadow:0 0 0 3px #35a88f20}
 .notice{font-size:11px;color:#667a7c;background:#f2f7f6;border:1px solid #e0ebea;border-radius:12px;padding:12px;margin-top:14px}
 footer{background:var(--nav);padding:25px 0 30px;color:#b8cbcc;font-size:11px;text-align:center}.toast{display:none;margin-top:10px;color:#98531c;font-size:12px;background:#fff3e5;border-radius:9px;padding:9px}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:24px}.hero-card{min-height:145px}.catalog,.order-layout{grid-template-columns:1fr}.nav:after{display:none}.nav small{display:none}}
+@media(max-width:390px){.products{grid-template-columns:1fr}.wrap{width:calc(100% - 22px)}.box{padding:16px}.hero>div:first-child{padding:25px 20px}}
+
+/* DENSZSZ STORE: tema biru gelap dan pink gelap */
+body{background:radial-gradient(ellipse at top,#122342 0%,var(--bg) 58%);color:var(--ink)}
+header,footer{background:#050d1c}
+.logo{background:linear-gradient(135deg,#f477b5,#a92d78);color:#fff;box-shadow:0 7px 18px #ec4f9b35}
+.hero>div:first-child{background:linear-gradient(125deg,#0b1d3a,#242044 72%,#512044)}
+h1 em{color:#ff8ac2}
+.eyebrow{color:#ffadd2}
+.hero-card,.game,.box{background:var(--panel);border-color:var(--line)}
+.hero-card span,.game-head small,.section-title p,.hint,.step span{color:var(--muted)}
+.game-icon{background:#24182f;border-color:#51304d}
+.products{display:none}
+.products.open{display:grid;animation:reveal .2s ease-out}
+@keyframes reveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.topup-toggle{width:100%;border:1px solid #9d3b78;border-radius:12px;padding:13px 15px;margin:0 0 12px;background:linear-gradient(90deg,#18365d,#70264f);color:#fff;font-weight:900;letter-spacing:.7px;cursor:pointer}
+.topup-toggle:hover{filter:brightness(1.15)}
+.product{background:#0b172b;border-color:#382b47;color:var(--ink)}
+.product:hover,.product.selected{border-color:var(--accent);background:#321b37;box-shadow:0 0 0 1px var(--accent) inset}
+.product span{color:#ff83bd}
+input,select{background:#0a1629;color:var(--ink);border-color:#45334f}
+input::placeholder{color:#8f8299}
+input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #ec4f9b22}
+.summary{background:#0b172b;border-color:var(--line)}
+.sumrow{color:var(--muted)}.sumrow b{color:var(--ink)}
+.sumrow.total{border-top-color:#57405d;color:var(--ink)}
+.btn-primary{background:linear-gradient(90deg,#ec4f9b,#a92d78);color:#fff;box-shadow:0 9px 20px #ec4f9b25}
+.num{background:#2c1c38;color:#ff8ac2}
+.notice{color:#c6b7ca;background:#171c32;border-color:#3c2b47}
+.toast{color:#ffd0e6;background:#3a1d37}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.catalog,.order-layout{grid-template-columns:1fr}.nav:after{display:none}.nav small{display:none}}
 @media(max-width:390px){.products{grid-template-columns:1fr}.wrap{width:calc(100% - 22px)}.box{padding:16px}.hero>div:first-child{padding:25px 20px}}
 </style>
 </head>
@@ -128,7 +159,7 @@ footer{background:var(--nav);padding:25px 0 30px;color:#b8cbcc;font-size:11px;te
   // GANTI harga contoh berikut dengan harga jual yang benar sebelum website dipublikasikan.
   const games = [
     {
-      id:"ff", name:"Free Fire", icon:"🔫", subtitle:"Diamond",
+      id:"ff", name:"Free Fire", icon:"🔥", subtitle:"Diamond",
       products:[
         {name:"5 Diamond",price:900},
         {name:"10 Diamond",price:1700},
@@ -151,7 +182,7 @@ footer{background:var(--nav);padding:25px 0 30px;color:#b8cbcc;font-size:11px;te
       ]
     },
     {
-      id:"ml", name:"Mobile Legends", icon:"⚔️", subtitle:"Diamond",
+      id:"ml", name:"Mobile Legends", icon:"💎", subtitle:"Diamond",
       products:[
         {name:"5 Diamond",price:1806},
         {name:"12 (11+1) Diamond",price:4200},
@@ -202,7 +233,17 @@ footer{background:var(--nav);padding:25px 0 30px;color:#b8cbcc;font-size:11px;te
         });
         products.appendChild(btn);
       });
-      card.append(head,products);
+      const toggle=document.createElement("button");
+      toggle.type="button";
+      toggle.className="topup-toggle";
+      toggle.textContent="TOP UP";
+      toggle.setAttribute("aria-expanded","false");
+      toggle.addEventListener("click",()=>{
+        const isOpen=products.classList.toggle("open");
+        toggle.textContent=isOpen?"TUTUP PRICELIST":"TOP UP";
+        toggle.setAttribute("aria-expanded",String(isOpen));
+      });
+      card.append(head,toggle,products);
       root.appendChild(card);
     });
   }
@@ -220,14 +261,14 @@ footer{background:var(--nav);padding:25px 0 30px;color:#b8cbcc;font-size:11px;te
     const nickname=document.getElementById("nickname").value.trim();
     const payment=document.getElementById("payment").value;
     const toast=document.getElementById("toast");
-    if(!selected||!playerId){toast.style.display="block";return;}
+    if(!selected||!playerId){toast.textContent="Pilih nominal dan isi User ID terlebih dahulu.";toast.style.display="block";if(!playerId)document.getElementById("playerId").focus();return;}
     if(!/^62\d{8,13}$/.test(ADMIN_WHATSAPP)){
       toast.textContent="Nomor WhatsApp admin belum diatur. Ubah ADMIN_WHATSAPP di kode website.";
       toast.style.display="block";return;
     }
     toast.style.display="none";
     const message=[
-      "Halo mass denszsz, saya ingin menanyakan pesanan top up:",
+      "Halo Denszsz Store, saya ingin menanyakan pesanan top up:",
       "",
       "Game: "+selected.game,
       "Produk: "+selected.product,
