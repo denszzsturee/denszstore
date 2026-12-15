@@ -7,70 +7,47 @@
   <meta name="description" content="Denszsz Store - katalog top up game. Pesan melalui WhatsApp.">
   <title>Denszsz Store | Top Up Game</title>
   <style>
-    :root {
-      --bg:#071426; --panel:#10243c; --panel2:#142e4d; --blue:#2498ff;
-      --blue2:#0875df; --text:#f4f8ff; --muted:#a9bad0; --line:#24415f;
-      --green:#20c879; --shadow:0 18px 45px rgba(0,0,0,.22);
-    }
-    *{box-sizing:border-box}
-    body{margin:0;background:radial-gradient(circle at 80% 0%,#12345a 0,transparent 32%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
-    a{color:inherit;text-decoration:none}
-    .wrap{width:min(1100px,calc(100% - 32px));margin:auto}
-    header{border-bottom:1px solid rgba(255,255,255,.08);background:rgba(5,17,32,.82);backdrop-filter:blur(12px);position:sticky;top:0;z-index:5}
-    .nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.5px}
-    .logo{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,#39b5ff,#0865d3);display:grid;place-items:center;font-size:20px;box-shadow:0 8px 24px #0875df55}
-    .brand span:last-child{font-size:16px}
-    .nav small{color:var(--muted)}
-    .hero{padding:58px 0 34px;display:grid;grid-template-columns:1.3fr .7fr;gap:25px;align-items:center}
-    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #2a5b88;border-radius:99px;color:#a9d8ff;background:#0c2742;font-size:12px;font-weight:700}
-    h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:18px 0 14px;letter-spacing:-1.5px}
-    h1 em{font-style:normal;color:#48b3ff}
-    .hero p{color:var(--muted);max-width:570px;margin:0 0 23px}
-    .hero-card{background:linear-gradient(145deg,#174777,#0e2744);border:1px solid #2b5b85;border-radius:24px;padding:25px;box-shadow:var(--shadow);min-height:205px;display:flex;flex-direction:column;justify-content:space-between}
-    .hero-card .gem{font-size:50px}
-    .hero-card strong{font-size:22px}
-    .hero-card span{color:#c0d7ec;font-size:13px}
-    .section-title{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:24px 0 15px}
-    .section-title h2{font-size:23px;margin:0}
-    .section-title p{margin:4px 0 0;color:var(--muted);font-size:13px}
-    .catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
-    .game{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
-    .game-head{display:flex;align-items:center;gap:13px;margin-bottom:15px}
-    .game-icon{width:53px;height:53px;border-radius:15px;background:#0a1c31;border:1px solid #315579;display:grid;place-items:center;font-size:27px}
-    .game h3{margin:0;font-size:18px}
-    .game-head small{color:var(--muted)}
-    .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-    .product{border:1px solid #2a4968;background:#0a1d32;color:var(--text);padding:12px;border-radius:12px;text-align:left;cursor:pointer;transition:.18s}
-    .product:hover,.product.selected{border-color:var(--blue);background:#10365b;box-shadow:0 0 0 1px var(--blue) inset}
-    .product b{display:block;font-size:14px}
-    .product span{display:block;color:#71c1ff;font-weight:700;font-size:13px;margin-top:4px}
-    .product small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
-    .order-layout{display:grid;grid-template-columns:1fr .85fr;gap:17px;margin:18px 0 45px}
-    .box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:21px}
-    .box h2{font-size:21px;margin:0 0 5px}
-    .hint{color:var(--muted);font-size:13px;margin:0 0 18px}
-    label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px}
-    input,select{width:100%;padding:13px 14px;border-radius:10px;border:1px solid #34516e;background:#081a2d;color:var(--text);font-size:14px;outline:none}
-    input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2498ff22}
-    .summary{background:#091b2e;border:1px solid #294663;border-radius:13px;padding:15px;margin-top:16px}
-    .sumrow{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);padding:5px 0}
-    .sumrow.total{border-top:1px solid #294663;margin-top:7px;padding-top:12px;color:white;font-size:16px;font-weight:800}
-    .btn{border:0;border-radius:11px;padding:14px 17px;font-weight:800;cursor:pointer;width:100%;font-size:14px}
-    .btn-primary{background:linear-gradient(90deg,#168cff,#0870dc);color:white;margin-top:14px;box-shadow:0 10px 24px #0875df33}
-    .btn-primary:hover{filter:brightness(1.08)}
-    .btn:disabled{opacity:.45;cursor:not-allowed}
-    .steps{display:grid;gap:13px;margin-top:17px}
-    .step{display:flex;gap:12px;align-items:flex-start}
-    .num{flex:0 0 28px;height:28px;border-radius:9px;background:#123d65;color:#77c6ff;display:grid;place-items:center;font-weight:800;font-size:12px}
-    .step b{display:block;font-size:13px}
-    .step span{display:block;color:var(--muted);font-size:12px}
-    .notice{font-size:12px;color:#a9bad0;background:#0a1c30;border:1px solid #294663;border-radius:12px;padding:12px;margin-top:14px}
-    footer{border-top:1px solid rgba(255,255,255,.08);padding:23px 0 30px;color:var(--muted);font-size:12px;text-align:center}
-    .toast{display:none;margin-top:10px;color:#ffd28a;font-size:12px}
-    @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:38px}.hero-card{min-height:155px}.catalog,.order-layout{grid-template-columns:1fr}.nav small{display:none}}
-    @media(max-width:390px){.products{grid-template-columns:1fr}.wrap{width:min(100% - 22px,1100px)}.box{padding:16px}}
-  </style>
+:root{--bg:#f4f7f8;--ink:#172b32;--muted:#718187;--nav:#102d35;--accent:#ff8b38;--accent2:#f36c25;--mint:#dff5ef;--line:#e2e9e9;--panel:#fff;--shadow:0 12px 30px rgba(17,48,55,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.5}a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+header{background:var(--nav);color:white;position:sticky;top:0;z-index:10;box-shadow:0 5px 20px #0b273322}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.5px}.logo{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#ffb15f,var(--accent2));display:grid;place-items:center;font-size:21px;color:#173039;box-shadow:0 7px 18px #ff8b3840}.brand span:last-child{font-size:17px}
+.nav small{color:#c4d6d8;font-size:12px}.nav:after{content:"TOP UP • GAME • DIGITAL";font-size:10px;letter-spacing:1.3px;color:#a8c4c5}
+.hero{padding:38px 0 28px;display:grid;grid-template-columns:1.35fr .65fr;gap:20px;align-items:stretch}
+.hero>div:first-child{background:linear-gradient(120deg,#123a43,#1c5960);border-radius:23px;padding:34px;color:white;position:relative;overflow:hidden}
+.eyebrow{display:inline-block;background:#ffffff18;border:1px solid #ffffff2b;color:#b9eee1;padding:6px 11px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.8px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:17px 0 13px;letter-spacing:-1.5px}h1 em{font-style:normal;color:#ffb46e}
+.hero p{color:#d0e1df;max-width:560px;font-size:14px;margin:0}
+.hero-card{background:#fff;border:1px solid var(--line);border-radius:23px;padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;min-height:200px}
+.hero-card .gem{font-size:48px}.hero-card strong{font-size:20px}.hero-card span{color:var(--muted);font-size:12px}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:22px 0 14px}.section-title h2{font-size:22px;margin:0}.section-title p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.game{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:18px;box-shadow:var(--shadow)}
+.game-head{display:flex;align-items:center;gap:13px;margin-bottom:15px}.game-icon{width:54px;height:54px;border-radius:16px;background:var(--mint);border:1px solid #c9e9df;display:grid;place-items:center;font-size:27px}
+.game h3{margin:0;font-size:18px}.game-head small{color:var(--muted);font-size:12px}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.product{border:1px solid var(--line);background:#fbfdfd;color:var(--ink);padding:12px;border-radius:12px;text-align:left;cursor:pointer;transition:.18s}
+.product:hover,.product.selected{border-color:var(--accent);background:#fff7ef;box-shadow:0 0 0 1px var(--accent) inset}
+.product b{display:block;font-size:13px}.product span{display:block;color:#d96c24;font-weight:800;font-size:13px;margin-top:4px}.product small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.order-layout{display:grid;grid-template-columns:1fr .85fr;gap:17px;margin:22px 0 45px}
+.box{background:#fff;border:1px solid var(--line);border-radius:19px;padding:21px;box-shadow:var(--shadow)}
+.box h2{font-size:20px;margin:0 0 5px}.hint{color:var(--muted);font-size:12px;margin:0 0 18px}
+label{display:block;font-size:12px;font-weight:800;margin:13px 0 6px}
+input,select{width:100%;padding:13px 14px;border-radius:11px;border:1px solid #dbe4e4;background:#fbfdfd;color:var(--ink);font-size:13px;outline:none}
+input:focus,select:focus{border-color:#35a88f;box-shadow:0 0 0 3px #35a88f20}
+.summary{background:#f5f9f8;border:1px solid var(--line);border-radius:13px;padding:14px;margin-top:16px}
+.sumrow{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted);padding:5px 0}.sumrow b{color:var(--ink)}
+.sumrow.total{border-top:1px dashed #cbd8d6;margin-top:7px;padding-top:12px;color:var(--ink);font-size:16px;font-weight:900}
+.btn{border:0;border-radius:12px;padding:14px 17px;font-weight:900;cursor:pointer;width:100%;font-size:13px}
+.btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#26343a;margin-top:14px;box-shadow:0 9px 20px #f36c252b}.btn-primary:hover{filter:brightness(1.04)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.steps{display:grid;gap:13px;margin-top:17px}.step{display:flex;gap:12px;align-items:flex-start}.num{flex:0 0 28px;height:28px;border-radius:10px;background:#e4f5ef;color:#18856c;display:grid;place-items:center;font-weight:900;font-size:12px}
+.step b{display:block;font-size:12px}.step span{display:block;color:var(--muted);font-size:11px}
+.notice{font-size:11px;color:#667a7c;background:#f2f7f6;border:1px solid #e0ebea;border-radius:12px;padding:12px;margin-top:14px}
+footer{background:var(--nav);padding:25px 0 30px;color:#b8cbcc;font-size:11px;text-align:center}.toast{display:none;margin-top:10px;color:#98531c;font-size:12px;background:#fff3e5;border-radius:9px;padding:9px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:24px}.hero-card{min-height:145px}.catalog,.order-layout{grid-template-columns:1fr}.nav:after{display:none}.nav small{display:none}}
+@media(max-width:390px){.products{grid-template-columns:1fr}.wrap{width:calc(100% - 22px)}.box{padding:16px}.hero>div:first-child{padding:25px 20px}}
+</style>
 </head>
 <body>
 <header>
@@ -83,13 +60,13 @@
 <main class="wrap">
   <section class="hero">
     <div>
-      <div class="eyebrow">✦ TOKO TOP UP GAME</div>
-      <h1>Top Up Game<br><em>Lebih Praktis.</em></h1>
+      <div class="eyebrow">DENSZSZ STORE • GAME DIGITAL</div>
+      <h1>Main Terus,<br><em>Top Up Gampang.</em></h1>
       <p>Pilih game dan nominal yang tersedia, masukkan data akun dengan benar, lalu kirim detail pesanan melalui WhatsApp.</p>
     </div>
     <div class="hero-card">
-      <div class="gem">💎</div>
-      <div><strong>Denszsz Store</strong><br><span>Tempat katalog top up game kamu.</span></div>
+      <div class="gem">🎮💎</div>
+      <div><strong>Denszsz Store</strong><br><span>Pilih nominal, kirim pesanan, dan konfirmasi langsung dengan admin.</span></div>
     </div>
   </section>
 
@@ -141,7 +118,7 @@
 </main>
 
 <footer>
-  <div class="wrap">© <span id="year"></span> Denszsz Store. Katalog demo top up game.</div>
+  <div class="wrap">© <span id="year"></span> Denszsz Store. Top up game dengan cara praktis.</div>
 </footer>
 
 <script>
@@ -151,7 +128,7 @@
   // GANTI harga contoh berikut dengan harga jual yang benar sebelum website dipublikasikan.
   const games = [
     {
-      id:"ff", name:"Free Fire", icon:"💎", subtitle:"Diamond",
+      id:"ff", name:"Free Fire", icon:"🔥", subtitle:"Diamond",
       products:[
         {name:"5 Diamond",price:900},
         {name:"10 Diamond",price:1700},
@@ -174,7 +151,7 @@
       ]
     },
     {
-      id:"ml", name:"Mobile Legends", icon:"⚔️", subtitle:"Diamond",
+      id:"ml", name:"Mobile Legends", icon:"💎", subtitle:"Diamond",
       products:[
         {name:"5 Diamond",price:1806},
         {name:"12 (11+1) Diamond",price:4200},
