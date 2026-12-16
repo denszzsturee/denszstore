@@ -201,7 +201,9 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #ec4f9b
         {name:"172 Diamond",price:52100},
         {name:"185 (167+18) Diamond",price:54700},
         {name:"222 (200+22) Diamond",price:64850},
-        {name:"240 (217+23) Diamond",price:70100},
+        {name:"240 (217+23) Diamond",price:70100}
+      ],
+      wdpProducts:[
         {name:"WDP (Weekly Diamond Pass) - 1x",price:31000},
         {name:"WDP (Weekly Diamond Pass) - 2x",price:62000},
         {name:"WDP (Weekly Diamond Pass) - 3x",price:92000},
@@ -217,38 +219,50 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #ec4f9b
   function renderCatalog(){
     const root=document.getElementById("catalog");
     root.innerHTML="";
+
     games.forEach(game=>{
       const card=document.createElement("article");
       card.className="game";
       const head=document.createElement("div");
       head.className="game-head";
       head.innerHTML=`<div class="game-icon">${game.icon}</div><div><h3>${game.name}</h3><small>${game.subtitle}</small></div>`;
-      const products=document.createElement("div");
-      products.className="products";
-      game.products.forEach((product,index)=>{
-        const btn=document.createElement("button");
-        btn.type="button";
-        btn.className="product";
-        btn.innerHTML=`<b>${product.name}</b><span>${rupiah(product.price)}</span><small>Pilih nominal</small>`;
-        btn.addEventListener("click",()=>{
-          selected={game:game.name,product:product.name,price:product.price,gameId:game.id};
-          document.querySelectorAll(".product").forEach(x=>x.classList.remove("selected"));
-          btn.classList.add("selected");
-          updateSummary();
+      card.appendChild(head);
+
+      function addProductSection(sectionName, list, buttonLabel){
+        if(!Array.isArray(list) || list.length===0) return;
+        const products=document.createElement("div");
+        products.className="products";
+        products.setAttribute("aria-label",sectionName);
+
+        list.forEach(product=>{
+          const btn=document.createElement("button");
+          btn.type="button";
+          btn.className="product";
+          btn.innerHTML=`<b>${product.name}</b><span>${rupiah(product.price)}</span><small>Pilih produk</small>`;
+          btn.addEventListener("click",()=>{
+            selected={game:game.name,product:product.name,price:product.price,gameId:game.id};
+            document.querySelectorAll(".product").forEach(x=>x.classList.remove("selected"));
+            btn.classList.add("selected");
+            updateSummary();
+          });
+          products.appendChild(btn);
         });
-        products.appendChild(btn);
-      });
-      const toggle=document.createElement("button");
-      toggle.type="button";
-      toggle.className="topup-toggle";
-      toggle.textContent="TOP UP";
-      toggle.setAttribute("aria-expanded","false");
-      toggle.addEventListener("click",()=>{
-        const isOpen=products.classList.toggle("open");
-        toggle.textContent=isOpen?"TUTUP PRICELIST":"TOP UP";
-        toggle.setAttribute("aria-expanded",String(isOpen));
-      });
-      card.append(head,toggle,products);
+
+        const toggle=document.createElement("button");
+        toggle.type="button";
+        toggle.className="topup-toggle";
+        toggle.textContent=buttonLabel;
+        toggle.setAttribute("aria-expanded","false");
+        toggle.addEventListener("click",()=>{
+          const isOpen=products.classList.toggle("open");
+          toggle.textContent=isOpen?`TUTUP ${buttonLabel}`:buttonLabel;
+          toggle.setAttribute("aria-expanded",String(isOpen));
+        });
+        card.append(toggle,products);
+      }
+
+      addProductSection("Top Up Diamond",game.products,game.id==="ml"?"TOP UP DIAMOND ML":"TOP UP FREE FIRE");
+      addProductSection("WDP Weekly Diamond Pass",game.wdpProducts,"WDP (WEEKLY DIAMOND PASS)");
       root.appendChild(card);
     });
   }
