@@ -129,8 +129,8 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #ec4f9b
         <div class="sumrow"><span>Produk</span><b id="sProduct">Belum dipilih</b></div>
         <div class="sumrow total"><span>Harga katalog</span><b id="sPrice">Rp0</b></div>
       </div>
-      <button class="btn btn-primary" id="orderBtn" disabled>Pesan melalui WhatsApp</button>
-      <div class="toast" id="toast">Pilih nominal dan isi User ID terlebih dahulu.</div>
+      <button type="button" class="btn btn-primary" id="orderBtn" disabled>Pesan melalui WhatsApp</button>
+      <div class="toast" id="toast" role="status" aria-live="polite">Pilih nominal dan isi User ID terlebih dahulu.</div>
       <div class="notice">Harga pada halaman ini adalah contoh katalog dan belum terhubung ke penyedia top up. Pastikan harga, stok, dan metode pembayaran sudah benar sebelum menerima pesanan.</div>
     </div>
 
@@ -159,7 +159,7 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #ec4f9b
   // GANTI harga contoh berikut dengan harga jual yang benar sebelum website dipublikasikan.
   const games = [
     {
-      id:"ff", name:"Free Fire", icon:"💎", subtitle:"Diamond",
+      id:"ff", name:"Free Fire", icon:"🔥", subtitle:"Diamond",
       products:[
         {name:"5 Diamond",price:900},
         {name:"10 Diamond",price:1700},
@@ -188,7 +188,7 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #ec4f9b
       ]
     },
     {
-      id:"ml", name:"Mobile Legends", icon:"⚔️", subtitle:"Diamond",
+      id:"ml", name:"Mobile Legends", icon:"💎", subtitle:"Diamond",
       products:[
         {name:"5 Diamond",price:1806},
         {name:"12 (11+1) Diamond",price:4200},
@@ -223,7 +223,7 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #ec4f9b
       ]
     },
     {
-      id:"hok", name:"Honor of Kings", icon:"🪙", subtitle:"Diamond • Weekly Card",
+      id:"hok", name:"Honor of Kings", icon:"👑", subtitle:"Diamond • Weekly Card",
       products:[
         {name:"16+1 Token",price:4000},
         {name:"80+8 Token",price:16000},
@@ -234,7 +234,6 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #ec4f9b
         {name:"1.200+153 Token",price:243000},
         {name:"2.400+324 Token",price:482000},
         {name:"4.000+580 Token",price:839000},
-        {name:"8.000+1.160 Token",price:1905000}
       ],
       weeklyCardProducts:[
         {name:"Honor of Kings Weekly Card",price:17000},
@@ -271,9 +270,17 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #ec4f9b
           btn.innerHTML=`<b>${product.name}</b><span>${rupiah(product.price)}</span><small>Pilih produk</small>`;
           btn.addEventListener("click",()=>{
             selected={game:game.name,product:product.name,price:product.price,gameId:game.id};
-            document.querySelectorAll(".product").forEach(x=>x.classList.remove("selected"));
+            document.querySelectorAll(".product.selected").forEach(x=>x.classList.remove("selected"));
             btn.classList.add("selected");
             updateSummary();
+
+            // Tutup daftar setelah produk dipilih agar tampilan lebih rapi.
+            products.classList.remove("open");
+            const sectionButton=card.querySelectorAll(".topup-toggle");
+            sectionButton.forEach(button=>{
+              button.setAttribute("aria-expanded","false");
+              button.textContent=button.dataset.label || button.textContent.replace(/^TUTUP /,"");
+            });
           });
           products.appendChild(btn);
         });
@@ -286,17 +293,20 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #ec4f9b
         toggle.dataset.label=buttonLabel;
         toggle.addEventListener("click",()=>{
           const wasOpen=products.classList.contains("open");
+
+          // Hanya satu kategori dalam satu kartu game yang terbuka.
           card.querySelectorAll(".products").forEach(section=>{
             section.classList.remove("open");
           });
           card.querySelectorAll(".topup-toggle").forEach(button=>{
             button.setAttribute("aria-expanded","false");
-            button.textContent=button.dataset.label || button.textContent.replace(/^TUTUP /,"");
+            button.textContent=button.dataset.label;
           });
+
           if(!wasOpen){
             products.classList.add("open");
             toggle.setAttribute("aria-expanded","true");
-            toggle.textContent=`TUTUP ${buttonLabel}`;
+            toggle.textContent="TUTUP "+buttonLabel;
           }
         });
         card.append(toggle,products);
@@ -332,16 +342,4 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #ec4f9b
     const nickname=document.getElementById("nickname").value.trim();
     const payment=document.getElementById("payment").value;
     const toast=document.getElementById("toast");
-    if(!selected||!playerId){toast.textContent="Pilih nominal dan isi User ID terlebih dahulu.";toast.style.display="block";if(!playerId)document.getElementById("playerId").focus();return;}
-    if(!/^62\d{8,13}$/.test(ADMIN_WHATSAPP)){
-      toast.textContent="Nomor WhatsApp admin belum diatur. Ubah ADMIN_WHATSAPP di kode website.";
-      toast.style.display="block";return;
-    }
-    toast.style.display="none";
-    const message=[
-      "Halo Denszsz Store, saya ingin menanyakan pesanan top up:",
-      "",
-      "Game: "+selected.game,
-      "Produk: "+selected.product,
-      "Harga katalog: "+rupiah(selected.price),
-      "User ID: "+play
+    if(!selected||!playerId){toast.textContent="Pilih nominal dan isi User ID terlebih dahulu.";toast.style.display="block";if(!playerId)document.getE
