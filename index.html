@@ -159,7 +159,7 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #ec4f9b
   // GANTI harga contoh berikut dengan harga jual yang benar sebelum website dipublikasikan.
   const games = [
     {
-      id:"ff", name:"Free Fire", icon:"🔥", subtitle:"Diamond",
+      id:"ff", name:"Free Fire", icon:"💎", subtitle:"Diamond",
       products:[
         {name:"5 Diamond",price:900},
         {name:"10 Diamond",price:1700},
@@ -179,10 +179,16 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #ec4f9b
         {name:"140 Diamond",price:17150},
         {name:"145 Diamond",price:17510},
         {name:"150 Diamond",price:17850}
+      ],
+      membershipProducts:[
+        {name:"Free Fire Membership Mingguan",price:26000},
+        {name:"Free Fire Membership Bulanan",price:79000},
+        {name:"Free Fire Level Up Pass",price:12000},
+        {name:"Free Fire BP Card",price:38000}
       ]
     },
     {
-      id:"ml", name:"Mobile Legends", icon:"💎", subtitle:"Diamond",
+      id:"ml", name:"Mobile Legends", icon:"⚔️", subtitle:"Diamond",
       products:[
         {name:"5 Diamond",price:1806},
         {name:"12 (11+1) Diamond",price:4200},
@@ -209,6 +215,30 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #ec4f9b
         {name:"WDP (Weekly Diamond Pass) - 3x",price:92000},
         {name:"WDP (Weekly Diamond Pass) - 4x",price:123000},
         {name:"WDP (Weekly Diamond Pass) - 5x",price:153000}
+      ],
+      membershipProducts:[
+        {name:"Weekly Elite Bundle",price:16000},
+        {name:"Monthly Epic Bundle",price:80000},
+        {name:"Weekly Elite Pack",price:17000}
+      ]
+    },
+    {
+      id:"hok", name:"Honor of Kings", icon:"🪙", subtitle:"Diamond • Weekly Card",
+      products:[
+        {name:"16+1 Token",price:4000},
+        {name:"80+8 Token",price:16000},
+        {name:"240+17 Token",price:50000},
+        {name:"400+32 Token",price:81000},
+        {name:"560+45 Token",price:112000},
+        {name:"800 Token",price:162000},
+        {name:"1.200+153 Token",price:243000},
+        {name:"2.400+324 Token",price:482000},
+        {name:"4.000+580 Token",price:839000},
+        {name:"8.000+1.160 Token",price:1905000}
+      ],
+      weeklyCardProducts:[
+        {name:"Honor of Kings Weekly Card",price:17000},
+        {name:"Honor of Kings Weekly Card Plus",price:49000}
       ]
     }
   ];
@@ -253,16 +283,38 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #ec4f9b
         toggle.className="topup-toggle";
         toggle.textContent=buttonLabel;
         toggle.setAttribute("aria-expanded","false");
+        toggle.dataset.label=buttonLabel;
         toggle.addEventListener("click",()=>{
-          const isOpen=products.classList.toggle("open");
-          toggle.textContent=isOpen?`TUTUP ${buttonLabel}`:buttonLabel;
-          toggle.setAttribute("aria-expanded",String(isOpen));
+          const wasOpen=products.classList.contains("open");
+          card.querySelectorAll(".products").forEach(section=>{
+            section.classList.remove("open");
+          });
+          card.querySelectorAll(".topup-toggle").forEach(button=>{
+            button.setAttribute("aria-expanded","false");
+            button.textContent=button.dataset.label || button.textContent.replace(/^TUTUP /,"");
+          });
+          if(!wasOpen){
+            products.classList.add("open");
+            toggle.setAttribute("aria-expanded","true");
+            toggle.textContent=`TUTUP ${buttonLabel}`;
+          }
         });
         card.append(toggle,products);
       }
 
-      addProductSection("Top Up Diamond",game.products,game.id==="ml"?"TOP UP DIAMOND ML":"TOP UP FREE FIRE");
-      addProductSection("WDP Weekly Diamond Pass",game.wdpProducts,"WDP (WEEKLY DIAMOND PASS)");
+      if(game.id==="hok"){
+        addProductSection("Diamond Honor of Kings",game.products,"DIAMOND HONOR OF KINGS");
+        addProductSection("Weekly Card Honor of Kings",game.weeklyCardProducts,"WEEKLY CARD HONOR OF KINGS");
+      } else {
+        addProductSection("Top Up Diamond",game.products,game.id==="ml"?"TOP UP DIAMOND ML":"TOP UP FREE FIRE");
+      }
+      if(game.id==="ml"){
+        addProductSection("WDP Weekly Diamond Pass",game.wdpProducts,"WDP (WEEKLY DIAMOND PASS)");
+        addProductSection("ML Membership",game.membershipProducts,"ML MEMBERSHIP");
+      }
+      if(game.id==="ff"){
+        addProductSection("Free Fire Membership",game.membershipProducts,"FREE FIRE MEMBERSHIP");
+      }
       root.appendChild(card);
     });
   }
@@ -292,18 +344,4 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #ec4f9b
       "Game: "+selected.game,
       "Produk: "+selected.product,
       "Harga katalog: "+rupiah(selected.price),
-      "User ID: "+playerId,
-      "Server/Zone ID: "+(serverId||"-"),
-      "Nickname: "+(nickname||"-"),
-      "Pembayaran: "+payment,
-      "",
-      "Mohon konfirmasi total dan ketersediaan sebelum saya membayar."
-    ].join("\n");
-    window.open("https://wa.me/"+ADMIN_WHATSAPP+"?text="+encodeURIComponent(message),"_blank","noopener");
-  });
-
-  document.getElementById("year").textContent=new Date().getFullYear();
-  renderCatalog();
-</script>
-</body>
-</html>
+      "User ID: "+play
