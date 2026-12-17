@@ -233,7 +233,6 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #ec4f9b
         {name:"800 Token",price:162000},
         {name:"1.200+153 Token",price:243000},
         {name:"2.400+324 Token",price:482000},
-        {name:"4.000+580 Token",price:839000},
       ],
       weeklyCardProducts:[
         {name:"Honor of Kings Weekly Card",price:17000},
@@ -342,4 +341,37 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #ec4f9b
     const nickname=document.getElementById("nickname").value.trim();
     const payment=document.getElementById("payment").value;
     const toast=document.getElementById("toast");
-    if(!selected||!playerId){toast.textContent="Pilih nominal dan isi User ID terlebih dahulu.";toast.style.display="block";if(!playerId)document.getE
+    if(!selected||!playerId){toast.textContent="Pilih nominal dan isi User ID terlebih dahulu.";toast.style.display="block";if(!playerId)document.getElementById("playerId").focus();return;}
+    if(!/^62\d{8,13}$/.test(ADMIN_WHATSAPP)){
+      toas.textContent="Nomor WhatsApp admin belum diatur. Ubah ADMIN_WHATSAPP di kode website.";
+      toast.style.display="block";return;
+    }
+    toast.style.display="none";
+    const message=[
+      "Halo Denszsz Store, saya ingin menanyakan pesanan top up:",
+      "",
+      "Game: "+selected.game,
+      "Produk: "+selected.product,
+      "Harga katalog: "+rupiah(selected.price),
+      "User ID: "+playerId,
+      "Server/Zone ID: "+(serverId||"-"),
+      "Nickname: "+(nickname||"-"),
+      "Pembayaran: "+payment,
+      "",
+      "Mohon konfirmasi total dan ketersediaan sebelum saya membayar."
+    ].join("\n");
+    const whatsappUrl="https://wa.me/"+ADMIN_WHATSAPP+"?text="+encodeURIComponent(message);
+    const whatsappWindow=window.open(whatsappUrl,"_blank");
+    // Fallback jika browser memblokir tab baru.
+    if(!whatsappWindow){
+      window.location.href=whatsappUrl;
+    }
+  });
+
+  document.getElementById("year").textContent=new Date().getFullYear();
+  renderCatalog();
+</script>
+</body>
+</html>
+
+
